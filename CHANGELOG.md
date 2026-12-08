@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Requires Node.js 22 or newer (`engines.node` raised from `>=20`; Node 20 is end-of-life).
+
 ## [0.3.1] - 2026-10-06
 
 ### Changed
