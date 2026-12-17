@@ -20,6 +20,10 @@ RUN npm prune --omit=dev
 
 FROM node:24.24.0-alpine
 
+# Apply Alpine security fixes released after the base image was published
+# (e.g. busybox CVE-2026-38753), so the scan gate does not wait on upstream.
+RUN apk upgrade --no-cache
+
 # Remove npm/yarn/corepack — not needed at runtime, eliminates their
 # transitive vulnerabilities (minimatch, cookie, etc.) from the image
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx \
