@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Security
 
 - Docker image on `node:24.24.0-alpine` (was `24.22.1`) - fixes the Node.js CVEs reported for 24.22.1, including CVE-2026-123863 and CVE-2026-126051.
+- Docker image applies Alpine package updates at build time (`apk upgrade`), e.g. busybox 1.38.0-r10 for CVE-2026-38753.
 - `zod` 3.25 → 4.6.7 - fixes GHSA-mrhx-c7xc-m3w5 (memory exhaustion on oversized constrained collections, high; no fixed 3.x release).
 - `cross-spawn` 7.1.2, `body-parser` 2.4.0, `hono` 4.13.27, `@hono/node-server` 2.1.13, `fast-uri` 3.1.9, `qs` 6.17.2 (via `@modelcontextprotocol/sdk`), pinned as `overrides` security floors; `vite` 8.4.4 (dev only). `npm audit` reports 0 vulnerabilities.
 
