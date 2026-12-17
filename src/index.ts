@@ -70,7 +70,7 @@ function buildInputSchema(tool: DomainTool) {
     const desc = descriptions.join("; ");
 
     if (paramName === "body") {
-      shape[paramName] = z.record(z.unknown()).optional().describe(desc);
+      shape[paramName] = z.record(z.string(), z.unknown()).optional().describe(desc);
     } else if (isEverRequired) {
       shape[paramName] = z.string().optional().describe(desc);
     } else {
